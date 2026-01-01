@@ -10,25 +10,10 @@ import ComingSoonBanner from "@/components/ComingSoonBanner";
 export const dynamic = "force-dynamic";
 export const revalidate = 60; // ISR: revalidate every 60 seconds for popular searches
 
-// Dynamic metadata with SEO optimization
-export async function generateMetadata({ searchParams }: { searchParams: { [key: string]: string | string[] | undefined } }): Promise<Metadata> {
-  const location = (searchParams.loc as string) || "your area";
-  const category = (searchParams.category as string) || "";
-  const query = (searchParams.q as string) || "";
-  
-  // Build dynamic title
-  let title = "Find Baby & Toddler Classes Near You | Parent Helper";
-  if (category && location) {
-    title = `${category} Classes in ${location} | Parent Helper`;
-  } else if (location !== "your area") {
-    title = `Baby & Toddler Classes in ${location} | Parent Helper`;
-  } else if (query) {
-    title = `${query} Classes for Babies & Toddlers | Parent Helper`;
-  }
-
-  // Build dynamic description
-  const categoryText = category ? `${category.toLowerCase()}, ` : "";
-  const description = `Discover the best local baby and toddler classes in ${location}. Explore ${categoryText}sensory play, yoga, music, and more — all trusted by local parents. Find the perfect class for your little one today.`;
+// Static metadata for search page
+export function generateMetadata(): Metadata {
+  const title = "Find baby & toddler classes near you | Parent Helper";
+  const description = "Search and compare local baby and toddler classes, groups, and activities.";
 
   const siteName = "Parent Helper";
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://parenthelper.co.uk";
@@ -44,9 +29,7 @@ export async function generateMetadata({ searchParams }: { searchParams: { [key:
       "music classes",
       "yoga for babies",
       "parent and baby",
-      location,
-      category,
-    ].filter(Boolean),
+    ],
     openGraph: {
       title,
       description,
@@ -59,7 +42,7 @@ export async function generateMetadata({ searchParams }: { searchParams: { [key:
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `Find baby and toddler classes in ${location}`,
+          alt: "Find baby and toddler classes near you",
         },
       ],
     },
